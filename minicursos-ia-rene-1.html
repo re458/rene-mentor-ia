@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minicursos de IA — René Amador Pontaza</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c18;
+    --surface: #0f1528;
+    --border: rgba(255,255,255,0.07);
+    --accent: #4F8EF7;
+    --gold: #F0A500;
+    --green: #22C55E;
+    --purple: #A855F7;
+    --rose: #F43F5E;
+    --text: #E8EDF5;
+    --muted: #7A8499;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(8,12,24,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--accent); }
+
+  .header-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* HERO */
+  .hero {
+    padding: 64px 24px 48px;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .hero-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(79,142,247,0.3);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 40px;
+  }
+
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* COURSE GRID */
+  .courses {
+    padding: 0 16px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    padding: 0 8px;
+  }
+
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .course-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .course-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .course-card.active {
+    border-color: var(--card-color);
+  }
+
+  .card-top {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .card-num {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--card-color);
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  .card-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .card-footer {
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .card-btn {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--card-color);
+    background: none;
+    border: 1px solid var(--card-color);
+    padding: 6px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .card-btn:hover {
+    background: var(--card-color);
+    color: #000;
+  }
+
+  /* LESSON PANEL */
+  .lesson-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-top: 8px;
+    overflow: hidden;
+    animation: slideIn 0.3s ease;
+  }
+
+  .lesson-panel.open { display: block; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .lesson-header {
+    padding: 24px 24px 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+  }
+
+  .lesson-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .lesson-header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .lessons-list {
+    padding: 0;
+  }
+
+  .lesson-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .lesson-item:last-child { border-bottom: none; }
+  .lesson-item:hover { background: rgba(255,255,255,0.03); }
+  .lesson-item.active { background: rgba(79,142,247,0.06); }
+
+  .lesson-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.05);
+    color: var(--muted);
+  }
+
+  .lesson-item.active .lesson-num {
+    background: var(--panel-color);
+    color: #000;
+  }
+
+  .lesson-content-wrap {
+    flex: 1;
+  }
+
+  .lesson-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+
+  .lesson-body {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+    display: none;
+    margin-top: 12px;
+  }
+
+  .lesson-item.active .lesson-body { display: block; }
+
+  .lesson-body strong { color: var(--text); }
+
+  .prompt-box {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--panel-color);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-family: monospace;
+    font-size: 0.82rem;
+    color: #CBD5E1;
+    line-height: 1.6;
+  }
+
+  .tip-box {
+    background: rgba(79,142,247,0.06);
+    border: 1px solid rgba(79,142,247,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 0.82rem;
+    color: #94A3B8;
+    line-height: 1.6;
+  }
+
+  .tip-box strong { color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .footer-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin-bottom: 24px;
+    transition: background 0.2s;
+  }
+
+  .footer-cta:hover { background: #2563EB; }
+
+  @media (max-width: 600px) {
+    .stats { gap: 24px; }
+    .stat-num { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">IA<span>Mentor</span> · René Amador</div>
+  <div class="header-badge">4 Minicursos Gratuitos</div>
+</header>
+
+<div class="hero">
+  <div class="hero-label">Formación en Inteligencia Artificial</div>
+  <h1>Aprendé IA con un<br><em>educador de verdad</em></h1>
+  <p>40 años de experiencia pedagógica aplicados a la Inteligencia Artificial. Sin tecnicismos. Con propósito humano.</p>
+  <div class="stats">
+    <div class="stat-item">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Minicursos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">16</div>
+      <div class="stat-label">Lecciones</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Gratuito</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">40</div>
+      <div class="stat-label">Años de experiencia</div>
+    </div>
+  </div>
+</div>
+
+<div class="courses">
+  <div class="section-title">Seleccioná un minicurso para comenzar</div>
+
+  <div class="course-grid">
+
+    <!-- CURSO 1 -->
+    <div class="course-card" style="--card-color: #4F8EF7;" onclick="toggleCourse('c1')">
+      <div class="card-top">
+        <span class="card-icon">✍️</span>
+        <div class="card-num">Módulo 01</div>
+        <div class="card-title">5 Prompts Esenciales para Educadores</div>
+        <div class="card-desc">Aprendé a comunicarte con la IA de forma efectiva para transformar tu práctica docente.</div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">4 lecciones · 15 min</span>
+        <button class="card-btn">Comenzar →</button>
+      </div>
+    </div>
+
+    <!-- CURSO 2 -->
+    <div class="course-card" style="--card-color: #F0A500;" onclick="toggleCourse('c2')">
+      <div class="card-top">
+        <span class="card-icon">🧠</span>
+        <div class="card-num">Módulo 02</div>
+        <div class="card-title">¿Qué es la IA? Guía para No Técnicos</div>
+        <div class="card-desc">Entendé la Inteligencia Artificial desde lo humano, sin fórmulas ni código.</div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">4 lecciones · 12 min</span>
+        <button class="card-btn">Comenzar →</button>
+      </div>
+    </div>
+
+    <!-- CURSO 3 -->
+    <div class="course-card" style="--card-color: #22C55E;" onclick="toggleCourse('c3')">
+      <div class="card-top">
+        <span class="card-icon">⚖️</span>
+        <div class="card-num">Módulo 03</div>
+        <div class="card-title">IA Ética en 3 Pasos</div>
+        <div class="card-desc">Desarrollá un criterio ético para usar la IA con responsabilidad y valores.</div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">4 lecciones · 10 min</span>
+        <button class="card-btn">Comenzar →</button>
+      </div>
+    </div>
+
+    <!-- CURSO 4 -->
+    <div class="course-card" style="--card-color: #A855F7;" onclick="toggleCourse('c4')">
+      <div class="card-top">
+        <span class="card-icon">🏫</span>
+        <div class="card-num">Módulo 04</div>
+        <div class="card-title">Cómo Usar ChatGPT en el Aula</div>
+        <div class="card-desc">Estrategias prácticas para integrar ChatGPT en tu clase sin perder el foco pedagógico.</div>
+      </div>
+      <div class="card-footer">
+        <span class="card-meta">4 lecciones · 18 min</span>
+        <button class="card-btn">Comenzar →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PANEL CURSO 1 -->
+  <div class="lesson-panel" id="c1" style="--panel-color: #4F8EF7;">
+    <div class="lesson-header">
+      <h2>✍️ 5 Prompts Esenciales para Educadores</h2>
+      <p>Tocá cada lección para ver el contenido completo.</p>
+    </div>
+    <div class="lessons-list">
+      <div class="lesson-item active" onclick="toggleLesson(this)">
+        <div class="lesson-num">1</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">¿Qué es un prompt y por qué importa?</div>
+          <div class="lesson-body">
+            Un <strong>prompt</strong> es la instrucción que le das a la IA. Como educador, ya sabés hacer buenas preguntas — esa habilidad es exactamente lo que necesitás aquí.<br><br>
+            La calidad de tu prompt determina la calidad de la respuesta. Una IA no adivina tus intenciones: necesita contexto, claridad y propósito.
+            <div class="tip-box"><strong>💡 Principio clave:</strong> Hablale a la IA como le hablarías a un asistente muy capaz que acaba de llegar a tu clase y no conoce nada de tu contexto.</div>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-item" onclick="toggleLesson(this)">
+        <div class="lesson-num">2</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">Prompt 1 y 2: Planificación y Evaluación</div>
+          <div class="lesson-body">
+            <strong>Prompt 1 — Planificación de clase:</strong>
+            <div class="prompt-box">Sos un experto en pedagogía. Ayudame a planificar una clase de [materia] para estudiantes de [nivel/edad] sobre el tema [tema]. Incluí objetivo, actividades y evaluación. Duración: [tiempo].</div>
+            <strong>Prompt 2 — Crear evaluación:</strong>
+            <div class="prompt-box">Creá una evaluación formativa de 5 preguntas sobre [tema] para estudiantes de [nivel]. Incluí 3 de comprensión y 2 de aplicación práctica.</div>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-item" onclick="toggleLesson(this)">
+        <div class="lesson-num">3</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">Prompt 3 y 4: Diferenciación y Retroalimentación</div>
+          <div class="lesson-body">
+            <strong>Prompt 3 — Adaptar para diferentes niveles:</strong>
+            <div class="prompt-box">Tengo este texto: [pegá el texto]. Reescribilo en 3 versiones: una para estudiantes con dificultades, una estándar y una para estudiantes avanzados.</div>
+            <strong>Prompt 4 — Retroalimentación personalizada:</strong>
+            <div class="prompt-box">Un estudiante entregó este trabajo: [pegá el trabajo]. Dame una retroalimentación constructiva, señalando 2 fortalezas y 2 áreas de mejora. Tono: motivador y específico.</div>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-item" onclick="toggleLesson(this)">
+        <div class="lesson-num">4</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">Prompt 5: El Prompt Maestro del Educador</div>
+          <div class="lesson-body">
+            Este es el prompt más poderoso — establece un rol completo para la IA:
+            <div class="prompt-box">Actuá como mi asistente pedagógico personal. Soy docente de [materia] con [años] de experiencia. Mis estudiantes tienen [descripción]. Mi estilo de enseñanza es [estilo]. Cada vez que te pida ayuda, considerá este contexto antes de responder.</div>
+            <div class="tip-box"><strong>✅ Consejo:</strong> Usá este prompt al inicio de cada sesión para que la IA "recuerde" quién sos y qué necesitás.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL CURSO 2 -->
+  <div class="lesson-panel" id="c2" style="--panel-color: #F0A500;">
+    <div class="lesson-header">
+      <h2>🧠 ¿Qué es la IA? Guía para No Técnicos</h2>
+      <p>Tocá cada lección para ver el contenido completo.</p>
+    </div>
+    <div class="lessons-list">
+      <div class="lesson-item active" onclick="toggleLesson(this)">
+        <div class="lesson-num">1</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">La IA no piensa — reconoce patrones</div>
+          <div class="lesson-body">
+            La Inteligencia Artificial no tiene conciencia, emociones ni intenciones. Lo que hace es <strong>reconocer patrones</strong> en enormes cantidades de texto y predecir qué palabra o idea viene después.<br><br>
+            Pensalo así: si leyeras millones de libros, artículos y conversaciones, podrías "predecir" bastante bien cómo responder a cualquier pregunta. Eso es, esencialmente, lo que hace ChatGPT.
+            <div class="tip-box"><strong>🔑 Idea central:</strong> La IA es muy buena imitando el pensamiento humano, pero el pensamiento real sigue siendo tuyo.</div>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-item" onclick="toggleLesson(this)">
+        <div class="lesson-num">2</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">Tipos de IA que ya usás sin saberlo</div>
+          <div class="lesson-body">
+            <strong>Ya usás IA todos los días:</strong><br><br>
+            📱 <strong>Autocorrector</strong> — predice la siguiente palabra<br>
+            🎵 <strong>Spotify/YouTube</strong> — recomienda según tus gustos<br>
+            📧 <strong>Gmail</strong> — filtra spam automáticamente<br>
+            🗺️ <strong>Google Maps</strong> — calcula la mejor ruta en tiempo real<br>
+            📸 <strong>Cámara del celular</strong> — detecta rostros y optimiza la foto<br><br>
+            La diferencia con ChatGPT es que puede <strong>conversar y generar texto</strong> de forma libre.
+          </div>
+        </div>
+      </div>
+      <div class="lesson-item" onclick="toggleLesson(this)">
+        <div class="lesson-num">3</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">¿La IA me va a quitar el trabajo?</div>
+          <div class="lesson-body">
+            La pregunta más frecuente — y la más importante.<br><br>
+            <strong>La respuesta honesta:</strong> La IA va a transformar casi todos los trabajos. Pero los trabajos que requieren <strong>juicio humano, empatía, creatividad y ética</strong> son los que más futuro tienen.<br><br>
+            Un educador que usa IA es más valioso que uno que no la usa. Un educador que <strong>sabe cuándo no usar la IA</strong> es aún más valioso.
+            <div class="tip-box"><strong>💬 Para reflexionar:</strong> ¿Qué partes de tu trabajo solo vos podés hacer? Esas son tu ventaja competitiva.</div>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-item" onclick="toggleLesson(this)">
+        <div class="lesson-num">4</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">El pensamiento humano como centro</div>
+          <div class="lesson-body">
+            Este es el principio fundamental del enfoque de René Amador:<br><br>
+            <strong>La IA amplifica tu pensamiento, no lo reemplaza.</strong><br><br>
+            Cuando usás IA sin pensar, obtenés resultados mediocres. Cuando la usás con criterio pedagógico, con propósito claro y con revisión crítica, se convierte en tu mejor herramienta.<br><br>
+            El educador del siglo XXI no compite con la IA — la dirige.
+            <div class="tip-box"><strong>🎯 Conclusión:</strong> Tu experiencia, tu vocación y tu juicio son exactamente lo que la IA no puede tener. Ese es tu poder.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL CURSO 3 -->
+  <div class="lesson-panel" id="c3" style="--panel-color: #22C55E;">
+    <div class="lesson-header">
+      <h2>⚖️ IA Ética en 3 Pasos</h2>
+      <p>Tocá cada lección para ver el contenido completo.</p>
+    </div>
+    <div class="lessons-list">
+      <div class="lesson-item active" onclick="toggleLesson(this)">
+        <div class="lesson-num">1</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">¿Por qué la ética importa en la IA?</div>
+          <div class="lesson-body">
+            La IA no tiene moral. Puede generar desinformación, reforzar prejuicios o ser usada para manipular — no por maldad, sino porque refleja los datos con los que fue entrenada.<br><br>
+            <strong>La ética en la IA es responsabilidad humana.</strong> No de los algoritmos, no de las empresas tecnológicas — de cada persona que la usa.
+            <div class="tip-box"><strong>📖 Marco de referencia:</strong> La Recomendación de la UNESCO sobre la Ética de la IA (2021) establece que la IA debe estar al servicio de la dignidad humana, la paz y la justicia social.</div>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-item" onclick="toggleLesson(this)">
+        <div class="lesson-num">2</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">Paso 1 — Verificar antes de compartir</div>
+          <div class="lesson-body">
+            La IA puede "alucinar" — inventar datos, citas o hechos que suenan reales pero no lo son.<br><br>
+            <strong>Regla de oro:</strong> Nunca publiques o enseñes información generada por IA sin verificarla en fuentes primarias.<br><br>
+            <strong>Preguntas que debés hacerte:</strong><br>
+            ✅ ¿Puedo verificar este dato en una fuente confiable?<br>
+            ✅ ¿Esta información podría causar daño si es incorrecta?<br>
+            ✅ ¿Estoy presentando esto como opinión o como hecho?
+          </div>
+        </div>
+      </div>
+      <div class="lesson-item" onclick="toggleLesson(this)">
+        <div class="lesson-num">3</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">Paso 2 — Transparencia con tus estudiantes</div>
+          <div class="lesson-body">
+            Si usás IA para preparar material, <strong>decíselo a tus estudiantes</strong>. Esto no te quita autoridad — te da credibilidad.<br><br>
+            Enseñales a ellos también a usar IA con criterio. En lugar de prohibirla, convertila en objeto de estudio:<br><br>
+            <div class="prompt-box">Actividad: Pedile a la IA que explique [tema de tu clase]. Luego analizá con tus estudiantes qué está bien, qué falta y qué está mal en la respuesta.</div>
+            Así desarrollás pensamiento crítico, no dependencia.
+          </div>
+        </div>
+      </div>
+      <div class="lesson-item" onclick="toggleLesson(this)">
+        <div class="lesson-num">4</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">Paso 3 — La IA como brújula, no como destino</div>
+          <div class="lesson-body">
+            El tercer principio ético es el más profundo: <strong>la IA debe orientar, no decidir.</strong><br><br>
+            Las decisiones importantes — sobre un estudiante, sobre un proyecto, sobre tu comunidad — deben venir de personas con contexto, valores y responsabilidad.<br><br>
+            Usá la IA para explorar opciones, ampliar perspectivas y ahorrar tiempo. Pero la última palabra siempre debe ser tuya.
+            <div class="tip-box"><strong>🧭 Recuerda:</strong> La ética no es una restricción a la IA — es lo que la hace útil de verdad.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL CURSO 4 -->
+  <div class="lesson-panel" id="c4" style="--panel-color: #A855F7;">
+    <div class="lesson-header">
+      <h2>🏫 Cómo Usar ChatGPT en el Aula</h2>
+      <p>Tocá cada lección para ver el contenido completo.</p>
+    </div>
+    <div class="lessons-list">
+      <div class="lesson-item active" onclick="toggleLesson(this)">
+        <div class="lesson-num">1</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">ChatGPT como asistente de preparación</div>
+          <div class="lesson-body">
+            El primer uso — y el más inmediato — es <strong>ahorrarte tiempo</strong> en tareas que no requieren tu presencia directa:<br><br>
+            📝 Redactar circulares y comunicados<br>
+            📋 Crear rúbricas de evaluación<br>
+            🗓️ Organizar cronogramas de contenidos<br>
+            📚 Buscar bibliografía complementaria<br>
+            🧩 Generar ejercicios de práctica<br><br>
+            Calculá cuántas horas semanales dedicás a estas tareas. La IA puede reducirlas hasta en un 60%.
+          </div>
+        </div>
+      </div>
+      <div class="lesson-item" onclick="toggleLesson(this)">
+        <div class="lesson-num">2</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">ChatGPT como tutor para tus estudiantes</div>
+          <div class="lesson-body">
+            Podés configurar ChatGPT para que funcione como tutor de refuerzo:<br><br>
+            <div class="prompt-box">Actuá como tutor de matemáticas para un estudiante de 14 años. Cuando te haga una pregunta, no des la respuesta directamente. Guialo con preguntas para que llegue solo a la solución. Si se equivoca, explicá por qué con un ejemplo diferente.</div>
+            <div class="tip-box"><strong>⚠️ Importante:</strong> Supervisá el uso. La IA puede dar respuestas incorrectas. Enseñale a tu estudiante a cuestionar lo que lee.</div>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-item" onclick="toggleLesson(this)">
+        <div class="lesson-num">3</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">Actividades de clase con IA integrada</div>
+          <div class="lesson-body">
+            <strong>Actividad 1 — Debate con la IA:</strong> Pedile a ChatGPT que argumente una posición. Tus estudiantes deben refutarla con argumentos propios.<br><br>
+            <strong>Actividad 2 — Detectar errores:</strong> Pedile a la IA que explique un tema con 3 errores intencionales. Los estudiantes deben identificarlos.<br><br>
+            <strong>Actividad 3 — Co-escritura:</strong> La IA escribe el primer párrafo de un ensayo; los estudiantes continúan con su propia voz.<br><br>
+            Estas actividades desarrollan pensamiento crítico, no dependencia tecnológica.
+          </div>
+        </div>
+      </div>
+      <div class="lesson-item" onclick="toggleLesson(this)">
+        <div class="lesson-num">4</div>
+        <div class="lesson-content-wrap">
+          <div class="lesson-title">Lo que ChatGPT NO puede hacer por vos</div>
+          <div class="lesson-body">
+            Tan importante como saber qué puede hacer la IA es saber sus límites:<br><br>
+            ❌ No puede conocer a tus estudiantes individualmente<br>
+            ❌ No puede detectar cuando un niño está triste o asustado<br>
+            ❌ No puede construir la confianza que genera un buen maestro<br>
+            ❌ No puede adaptarse al momento único de una clase en vivo<br>
+            ❌ No puede reemplazar el ejemplo de vida que das cada día<br><br>
+            <strong>Esas son tus fortalezas irreemplazables.</strong>
+            <div class="tip-box"><strong>🌟 Recordá:</strong> La IA es tu herramienta. Vos sos el educador.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <a href="https://wa.me/50241821646" class="footer-cta" target="_blank">
+    💬 Contactar a René por WhatsApp
+  </a>
+  <br>
+  <p>Creado por <strong>René Amador Pontaza Jiménez</strong> · Mentor en Inteligencia Artificial</p>
+  <p style="margin-top:8px;"><a href="https://re458.github.io/rene-mentor-ia/rene-mentor-ia-v10-2.html">Ver página profesional completa →</a></p>
+</footer>
+
+<script>
+  function toggleCourse(id) {
+    const panels = document.querySelectorAll('.lesson-panel');
+    panels.forEach(p => {
+      if (p.id !== id) p.classList.remove('open');
+    });
+    const panel = document.getElementById(id);
+    panel.classList.toggle('open');
+    if (panel.classList.contains('open')) {
+      setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    }
+  }
+
+  function toggleLesson(el) {
+    const siblings = el.parentElement.querySelectorAll('.lesson-item');
+    siblings.forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
